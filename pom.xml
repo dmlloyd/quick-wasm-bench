@@ -30,12 +30,57 @@
     </dependencies>
 
     <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>com.dylibso.chicory</groupId>
+                    <artifactId>chicory-compiler-maven-plugin</artifactId>
+                    <version>${version.chicory}</version>
+                    <configuration>
+                        <interpreterFallback>FAIL</interpreterFallback>
+                        <targetClassFolder>${project.build.directory}/classes</targetClassFolder>
+                        <targetWasmFolder>${project.build.directory}/classes</targetWasmFolder>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
         <plugins>
             <plugin>
                 <groupId>com.dylibso.chicory</groupId>
                 <artifactId>chicory-compiler-maven-plugin</artifactId>
                 <version>${version.chicory}</version>
                 <executions>
+                    <execution>
+                        <!-- XXX this one doesn't work -->
+                        <id>aot-ShootoutAckermann</id>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <wasmFile>${project.basedir}/src/wasm/ShootoutAckermann.wasm</wasmFile>
+                            <name>io.github.dmlloyd.wasm.ShootoutAckermann</name>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>aot-ShootoutBase64</id>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <wasmFile>${project.basedir}/src/wasm/ShootoutBase64.wasm</wasmFile>
+                            <name>io.github.dmlloyd.wasm.ShootoutBase64</name>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>aot-ShootoutGimli</id>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <wasmFile>${project.basedir}/src/wasm/ShootoutGimli.wasm</wasmFile>
+                            <name>io.github.dmlloyd.wasm.ShootoutGimli</name>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>aot-ShootoutHeapsort</id>
                         <goals>
@@ -44,9 +89,26 @@
                         <configuration>
                             <wasmFile>${project.basedir}/src/wasm/ShootoutHeapsort.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutHeapsort</name>
-                            <interpreterFallback>FAIL</interpreterFallback>
-                            <targetClassFolder>${project.build.directory}/classes</targetClassFolder>
-                            <targetWasmFolder>${project.build.directory}/classes</targetWasmFolder>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>aot-ShootoutNestedLoop</id>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <wasmFile>${project.basedir}/src/wasm/ShootoutNestedLoop.wasm</wasmFile>
+                            <name>io.github.dmlloyd.wasm.ShootoutNestedLoop</name>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>aot-ShootoutXChaCha20</id>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <wasmFile>${project.basedir}/src/wasm/ShootoutXChaCha20.wasm</wasmFile>
+                            <name>io.github.dmlloyd.wasm.ShootoutXChaCha20</name>
                         </configuration>
                     </execution>
                 </executions>

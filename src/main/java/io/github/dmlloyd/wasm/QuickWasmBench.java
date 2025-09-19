@@ -1,5 +1,6 @@
 package io.github.dmlloyd.wasm;
 
+import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.UndeclaredThrowableException;
 import java.time.Duration;
@@ -18,7 +19,12 @@ public final class QuickWasmBench {
     public static void main(String[] argsArray) throws Throwable {
         ArrayDeque<String> args = new ArrayDeque<>(Arrays.asList(argsArray));
         String arg = args.removeFirst();
-        WasiOptions options = WasiOptions.builder().build();
+        WasiOptions.Builder optBuilder = WasiOptions.builder();
+        InputStream is = QuickWasmBench.class.getClassLoader().getResourceAsStream(arg + ".stdin");
+        if (is != null) {
+            optBuilder.withStdin(is);
+        }
+        WasiOptions options = optBuilder.build();
         WasiPreview1 wasi = WasiPreview1.builder().withOptions(options).build();
         Class<?> genClass = Class.forName(QuickWasmBench.class.getPackageName() + "." + arg);
         System.out.printf("Loaded class %s\n", genClass.getName());
