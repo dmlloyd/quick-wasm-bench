@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.dmlloyd.wasm</groupId>
+    <artifactId>quick-wasm-bench</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <version.chicory>999-SNAPSHOT</version.chicory>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.dylibso.chicory</groupId>
+            <artifactId>runtime</artifactId>
+            <version>${version.chicory}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.dylibso.chicory</groupId>
+          <artifactId>wasi</artifactId>
+          <version>${version.chicory}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.dylibso.chicory</groupId>
+                <artifactId>chicory-compiler-maven-plugin</artifactId>
+                <version>${version.chicory}</version>
+                <executions>
+                    <execution>
+                        <id>aot-ShootoutHeapsort</id>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <wasmFile>${project.basedir}/src/wasm/ShootoutHeapsort.wasm</wasmFile>
+                            <name>io.github.dmlloyd.wasm.ShootoutHeapsort</name>
+                            <interpreterFallback>FAIL</interpreterFallback>
+                            <targetClassFolder>${project.build.directory}/classes</targetClassFolder>
+                            <targetWasmFolder>${project.build.directory}/classes</targetWasmFolder>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
