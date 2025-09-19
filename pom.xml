@@ -72,6 +72,16 @@
                         </configuration>
                     </execution>
                     <execution>
+                        <id>aot-ShootoutED25519</id>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <wasmFile>${project.basedir}/src/wasm/ShootoutED25519.wasm</wasmFile>
+                            <name>io.github.dmlloyd.wasm.ShootoutED25519</name>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>aot-ShootoutGimli</id>
                         <goals>
                             <goal>compile</goal>
