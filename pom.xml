@@ -57,7 +57,7 @@
                             <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <wasmFile>${project.basedir}/src/wasm/ShootoutAckermann.wasm</wasmFile>
+                            <wasmFile>${project.basedir}/src/main/resources/ShootoutAckermann.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutAckermann</name>
                         </configuration>
                     </execution>
@@ -67,7 +67,7 @@
                             <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <wasmFile>${project.basedir}/src/wasm/ShootoutBase64.wasm</wasmFile>
+                            <wasmFile>${project.basedir}/src/main/resources/ShootoutBase64.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutBase64</name>
                         </configuration>
                     </execution>
@@ -77,7 +77,7 @@
                             <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <wasmFile>${project.basedir}/src/wasm/ShootoutED25519.wasm</wasmFile>
+                            <wasmFile>${project.basedir}/src/main/resources/ShootoutED25519.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutED25519</name>
                         </configuration>
                     </execution>
@@ -87,7 +87,7 @@
                             <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <wasmFile>${project.basedir}/src/wasm/ShootoutGimli.wasm</wasmFile>
+                            <wasmFile>${project.basedir}/src/main/resources/ShootoutGimli.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutGimli</name>
                         </configuration>
                     </execution>
@@ -97,7 +97,7 @@
                             <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <wasmFile>${project.basedir}/src/wasm/ShootoutHeapsort.wasm</wasmFile>
+                            <wasmFile>${project.basedir}/src/main/resources/ShootoutHeapsort.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutHeapsort</name>
                         </configuration>
                     </execution>
@@ -107,7 +107,7 @@
                             <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <wasmFile>${project.basedir}/src/wasm/ShootoutNestedLoop.wasm</wasmFile>
+                            <wasmFile>${project.basedir}/src/main/resources/ShootoutNestedLoop.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutNestedLoop</name>
                         </configuration>
                     </execution>
@@ -117,7 +117,7 @@
                             <goal>compile</goal>
                         </goals>
                         <configuration>
-                            <wasmFile>${project.basedir}/src/wasm/ShootoutXChaCha20.wasm</wasmFile>
+                            <wasmFile>${project.basedir}/src/main/resources/ShootoutXChaCha20.wasm</wasmFile>
                             <name>io.github.dmlloyd.wasm.ShootoutXChaCha20</name>
                         </configuration>
                     </execution>
