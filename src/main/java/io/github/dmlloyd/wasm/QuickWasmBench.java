@@ -28,11 +28,13 @@ public final class QuickWasmBench {
         boolean interp = false;
         boolean quiet = false;
         boolean summary = false;
+        int cnt = Integer.MAX_VALUE;
         while (arg.startsWith("-")) {
             switch (arg) {
                 case "-i" -> interp = true;
                 case "-q" -> quiet = true;
                 case "-s" -> summary = true;
+                case "-n" -> cnt = Integer.parseInt(args.removeFirst());
                 default -> throw new IllegalArgumentException("Unknown argument: " + arg);
             }
             arg = args.removeFirst();
@@ -94,7 +96,7 @@ public final class QuickWasmBench {
         if (!quiet) {
             System.out.println("Starting benchmark");
         }
-        for (int i = 1;; i++) {
+        for (int i = 1; i <= cnt; i++) {
             Instant start = Instant.now();
             ib.build();
             Instant end = Instant.now();
@@ -104,12 +106,12 @@ public final class QuickWasmBench {
                 System.out.printf("Iteration %d time: %s (%d ms)\n", Integer.valueOf(i), duration, Long.valueOf(duration.toMillis()));
             }
             if (quit) {
-                if (summary) {
-                    for (Duration d : durations) {
-                        System.out.println(d.toNanos());
-                    }
-                }
-                return;
+                break;
+            }
+        }
+        if (summary) {
+            for (Duration d : durations) {
+                System.out.println(d.toNanos());
             }
         }
     }
