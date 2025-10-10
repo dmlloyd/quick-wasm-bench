@@ -4,8 +4,16 @@
 
 ```
 $ mvn clean install
-$ java -jar target/quick-wasm-bench-1.0-SNAPSHOT.jar [-i] [-s] [-n <cnt>] [-q] <benchmark-name>
+$ java -jar target/quarkus-app/quarkus-run.jar [-i] [-s] [-n <cnt>] [-q] <benchmark-name>
 ```
+
+or to run as a native binary:
+
+```
+$ mvn clean install -Pnative
+$ ./target/quick-wasm-bench-1.0-SNAPSHOT-runner  [-i] [-s] [-n <cnt>] [-q] <benchmark-name>
+```
+
 
 Supported switches:
 
