@@ -9,8 +9,11 @@ import java.time.Instant;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.function.Function;
 
+import com.dylibso.chicory.compiler.MachineFactoryCompiler;
 import com.dylibso.chicory.runtime.Instance;
 import com.dylibso.chicory.runtime.Machine;
 import com.dylibso.chicory.runtime.Store;
@@ -22,6 +25,26 @@ import com.dylibso.chicory.wasm.WasmModule;
 public final class QuickWasmBench {
     private static final Thread mainThread = Thread.currentThread();
     private static volatile boolean quit;
+
+    private static HashMap<String, WasmModule> aotModules = new HashMap<>();
+    private static HashMap<String, Function<Instance, Machine>> aotMachineFactories = new HashMap<>();
+
+    static {
+        aotModules.put("ShootoutAckermann", ShootoutAckermann.load());
+        aotMachineFactories.put("ShootoutAckermann",  ShootoutAckermann::create);
+        aotModules.put("ShootoutBase64", ShootoutBase64.load());
+        aotMachineFactories.put("ShootoutBase64",  ShootoutBase64::create);
+        aotModules.put("ShootoutED25519", ShootoutED25519.load());
+        aotMachineFactories.put("ShootoutED25519",  ShootoutED25519::create);
+        aotModules.put("ShootoutGimli", ShootoutGimli.load());
+        aotMachineFactories.put("ShootoutGimli",  ShootoutGimli::create);
+        aotModules.put("ShootoutHeapsort", ShootoutHeapsort.load());
+        aotMachineFactories.put("ShootoutHeapsort",  ShootoutHeapsort::create);
+        aotModules.put("ShootoutNestedLoop", ShootoutNestedLoop.load());
+        aotMachineFactories.put("ShootoutNestedLoop",  ShootoutNestedLoop::create);
+        aotModules.put("ShootoutXChaCha20", ShootoutXChaCha20.load());
+        aotMachineFactories.put("ShootoutXChaCha20",  ShootoutXChaCha20::create);
+    }
 
     public static void main(String[] argsArray) throws Throwable {
         ArrayDeque<String> args = new ArrayDeque<>(Arrays.asList(argsArray));
@@ -70,27 +93,25 @@ public final class QuickWasmBench {
             Store store = new Store().addFunction(wasi.toHostFunctions());
             ib = Instance.builder(module).withImportValues(store.toImportValues());
         } else {
-            Class<?> genClass = Class.forName(QuickWasmBench.class.getPackageName() + "." + testName);
-            System.out.printf("Loaded class %s\n", genClass.getName());
-            module = (WasmModule) genClass.getMethod("load").invoke(null);
-            Store store = new Store().addFunction(wasi.toHostFunctions());
-            ib = Instance.builder(module).withMachineFactory(instance -> {
-                try {
-                    return ((Machine)genClass.getMethod("create", Instance.class).invoke(null, instance));
-                } catch (IllegalAccessException e) {
-                    throw new IllegalAccessError(e.getMessage());
-                } catch (InvocationTargetException e) {
-                    try {
-                        throw e.getCause();
-                    } catch (RuntimeException | Error e2) {
-                        throw e2;
-                    } catch (Throwable ex) {
-                        throw new UndeclaredThrowableException(ex);
-                    }
-                } catch (NoSuchMethodException e) {
-                    throw new NoSuchMethodError(e.getMessage());
+            module = aotModules.get(testName);
+            var machineFactory = aotMachineFactories.get(testName);
+            if ( module == null || machineFactory == null ) {
+                System.out.printf("Runtime compiling: %s\n", testName);
+
+                is = QuickWasmBench.class.getClassLoader().getResourceAsStream(testName + ".wasm");
+                if (is == null) {
+                    throw new IllegalArgumentException("Wasm file not found: " + testName + ".wasm");
                 }
-            }).withImportValues(store.toImportValues());
+                try (InputStream ignored = is) {
+                    module = Parser.parse(is);
+                }
+                machineFactory = MachineFactoryCompiler::compile;
+            } else {
+                System.out.printf("Using precompiled module: %s\n", testName);
+            }
+
+            Store store = new Store().addFunction(wasi.toHostFunctions());
+            ib = Instance.builder(module).withMachineFactory(machineFactory).withImportValues(store.toImportValues());
         }
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             quit = true;

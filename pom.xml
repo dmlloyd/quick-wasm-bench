@@ -23,6 +23,11 @@
             <version>${version.chicory}</version>
         </dependency>
         <dependency>
+            <groupId>com.dylibso.chicory</groupId>
+            <artifactId>compiler</artifactId>
+            <version>${version.chicory}</version>
+        </dependency>
+        <dependency>
           <groupId>com.dylibso.chicory</groupId>
           <artifactId>wasi</artifactId>
           <version>${version.chicory}</version>
