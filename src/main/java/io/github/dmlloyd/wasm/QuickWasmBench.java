@@ -1,5 +1,6 @@
 package io.github.dmlloyd.wasm;
 
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.UndeclaredThrowableException;
@@ -41,9 +42,18 @@ public final class QuickWasmBench {
         }
         String testName = arg;
         WasiOptions.Builder optBuilder = WasiOptions.builder();
+        ByteArrayInputStream stdinStream = null;
         InputStream is = QuickWasmBench.class.getClassLoader().getResourceAsStream(testName + ".stdin");
         if (is != null) {
-            optBuilder.withStdin(is);
+            // make the input stream repeatable
+            try (var ignored = is) {
+                stdinStream = new ByteArrayInputStream(is.readAllBytes()) {
+                    public void close() {
+                        pos = 0;
+                    }
+                };
+                optBuilder.withStdin(stdinStream);
+            }
         }
         WasiOptions options = optBuilder.build();
         WasiPreview1 wasi = WasiPreview1.builder().withOptions(options).build();
@@ -107,6 +117,9 @@ public final class QuickWasmBench {
             }
             if (quit) {
                 break;
+            }
+            if (stdinStream != null) {
+                stdinStream.reset();
             }
         }
         if (summary) {
