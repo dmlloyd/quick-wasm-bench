@@ -18,12 +18,11 @@ import com.dylibso.chicory.wasi.WasiPreview1;
 import com.dylibso.chicory.wasm.Parser;
 import com.dylibso.chicory.wasm.WasmModule;
 
-import io.quarkus.picocli.runtime.annotations.TopCommand;
+import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 
-@TopCommand
 @Command(name = "quick-wasm-bench", description = "Quick WASM benchmarker", mixinStandardHelpOptions = true)
 public class QuickWasmBench implements Runnable {
 
@@ -142,6 +141,11 @@ public class QuickWasmBench implements Runnable {
             module = Parser.parse(is);
         }
         return module;
+    }
+
+    public static void main(String... args) {
+        int exitCode = new CommandLine(new QuickWasmBench()).execute(args);
+        System.exit(exitCode);
     }
 
 }
